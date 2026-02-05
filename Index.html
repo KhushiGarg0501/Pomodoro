@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styling.css">
+    <script src="script.js" defer></script>
+    <script src="signup.js" defer></script> 
+      
+      
+
+    <title>Document</title>
+    <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+</head>
+<body>
+ 
+  <div class="top-buttons">
+    <!-- <button id="sign-up-btn">Sign Up</button> -->
+     <a href="signup.html"> <button id="sign-up-btn" > Sign Up </button></a>
+    <!-- <button id="profile-btn"> Your Profile</button> -->
+    <!-- <button id="log-in-btn">Log in</button> -->
+         <a href="login.html"> <button id="log-in-btn" > Log in </button></a>
+
+    <button id="b6"> <img src="settings.png" alt="setting" width="20px" height="20px" > </button>
+      
+  </div>
+  
+    <div class="container">
+        
+        <div>
+            <h1 class="title"> Pomodoro Timer
+            </h1>
+        </div>
+        
+        <hr>
+        <br>
+        <div class="button-wrapper"> 
+            
+            <button id="b4">Short Break </button>
+            <button id="b5">Long Break </button>
+            <button id="b3">Reset</button>
+        </div>
+    
+        <p class="Timer" id="timer"> 25:00  </p>
+        
+        <div>
+            <button id="b1" class="start-btn">Start</button>
+            <button id="b2" class="stop-btn" style="display: none;">Stop</button>
+            
+        </div>
+    </div>
+    <script>
+        const clickSound = document.getElementById("clickSound");
+    
+        document.querySelectorAll("button").forEach(button => {
+            button.addEventListener("click", () => {
+                clickSound.currentTime = 0; 
+                clickSound.play();
+            });
+        });
+    </script>
+    
+    
+ <!-- Settings Dialog -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <h2>Timer Settings</h2>
+
+    <label>Pomodoro Duration (minutes)</label>
+    <input type="number" id="pomodoroInput" value="25" min="1">
+
+    <label>Short Break (minutes)</label>
+    <input type="number" id="shortBreakInput" value="5" min="1">
+
+    <label>Long Break (minutes)</label>
+    <input type="number" id="longBreakInput" value="15" min="1">
+
+    <h2>Alarm Sound</h2>
+    <select id="alarmSoundSelect" >
+      <option value="beep">Default Beep</option>
+      <option value="bell">Church Bell</option>
+      <option value="custom">Custom Sound</option>
+    </select>
+          
+    <div id="customSoundContainer" style="display: none;">
+      <input type="file" id="customSoundInput" accept=".mp3,audio/*">
+      <small>Upload MP3 file (max 1MB)</small>
+      <audio id="soundPreview" controls style="display: none;"></audio>
+    </div>
+
+    <div class="modal-buttons">
+      <button id="saveSettings">Save</button>
+      <button id="closeModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <!-- To-Do List Section -->
+<section id="todoSection">
+  <h2>📝 To-Do List</h2>
+  <div class="todo-input">
+    <div class="addtask">
+      <input type="text" id="todoInput" placeholder="Add a new task..." />
+    <button id="addTodoBtn">Add</button>
+    <div>
+      <button id="clearbtn">Clear All</button>
+
+    </div>
+    </div>
+  </div>
+  <ul id="todoList"></ul>
+</section>
+
+
+</body>
+</html>

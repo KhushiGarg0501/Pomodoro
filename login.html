@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Pomodoro</title>
+  <link rel="stylesheet" href="styling.css" />
+  <script src="login.js" defer></script>
+  <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+</head>
+<body>
+
+    <style>
+      p{
+        font-size: medium;
+        color: black;
+      }
+    </style>
+
+  <div class="container2">
+    <h1>Login</h1>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Log In</button>
+    </form>
+    <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+  </div>
+
+</body>
+</html>

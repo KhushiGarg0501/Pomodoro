@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up | Pomodoro</title>
+  <link rel="stylesheet" href="styling.css">
+  <script src="signup.js" defer></script>
+  <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+</head>
+<body>
+  <style>
+    p{ 
+      font-size:medium;
+      color: rgba(0, 0, 0, 0.953);
+    }
+  </style>
+
+  <div class="container1">
+    <h1>Sign Up</h1>
+    <form id="signupForm" class="signup-form">
+      <label for="username">Username</label>
+      <input type="text" id="username" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" required>
+      <br>
+
+      <button type="submit" id="signUpBtn">Create Account</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html"> Log in </a></p>
+  </div>
+
+</body>
+</html>
